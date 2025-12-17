@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zuvkaar | Crafted in Gold</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* FONT SETUP */
+        @font-face {
+            font-family: 'Kenao';
+            src: url('Kenao.otf') format('opentype'),
+                 url('Kenao.woff') format('woff'),
+                 url('Kenao.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body { font-family: 'Inter', sans-serif; }
+        
+        h1, h2, h3, h4, .display-font { 
+            font-family: 'Kenao', 'Times New Roman', serif; 
+            font-weight: normal; 
+        }
+
+        /* CUSTOM UTILITIES */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .image-hover-zoom { overflow: hidden; }
+        .image-hover-zoom img { transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+        .image-hover-zoom:hover img { transform: scale(1.05); }
+
+        .reveal-text { animation: reveal 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards; transform: translateY(100%); opacity: 0; }
+        @keyframes reveal { to { transform: translateY(0); opacity: 1; } }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zuv: {
+                            gold: '#D4AF37',   /* "Crafted in Gold" */
+                            dark: '#2C2420',   /* Deep Walnut/Charcoal */
+                            cream: '#FAFAF5',  /* Paper/Fabric Base */
+                            sand: '#EBEAE4'    /* Subtle Secondary */
+                        }
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-zuv-cream text-zuv-dark antialiased selection:bg-zuv-gold selection:text-white flex flex-col md:flex-row h-screen overflow-hidden">
+
+    <aside class="w-full md:w-1/4 lg:w-1/5 h-auto md:h-full bg-zuv-cream border-r border-zuv-dark/10 flex flex-col justify-between p-8 md:p-12 z-50">
+        <div class="flex justify-between items-center md:block">
+            <a href="#" class="display-font text-4xl md:text-5xl tracking-tight">Zuvkaar</a>
+            <button class="md:hidden text-xs uppercase tracking-widest">Menu</button>
+        </div>
+
+        <nav class="hidden md:flex flex-col space-y-6 mt-12">
+            <a href="#" class="text-xs uppercase tracking-[0.2em] hover:text-zuv-gold transition duration-300">New Arrivals</a>
+            <a href="#" class="text-xs uppercase tracking-[0.2em] hover:text-zuv-gold transition duration-300">Loungewear</a>
+            <a href="#" class="text-xs uppercase tracking-[0.2em] hover:text-zuv-gold transition duration-300">The Atelier</a>
+            <a href="#" class="text-xs uppercase tracking-[0.2em] hover:text-zuv-gold transition duration-300">Journal</a>
+        </nav>
+
+        <div class="hidden md:block">
+            <p class="display-font text-xl text-zuv-gold italic mb-2">Crafted in Gold.</p>
+            <p class="text-[10px] opacity-50 uppercase tracking-widest leading-loose">
+                Srinagar, Kashmir<br>
+                Est. 2024
+            </p>
+        </div>
+    </aside>
+
+    <main class="w-full md:w-3/4 lg:w-4/5 h-full overflow-y-scroll hide-scrollbar scroll-smooth">
+        
+        <section class="min-h-[80vh] flex items-center justify-center p-6 md:p-20 relative border-b border-zuv-dark/10">
+            <div class="absolute inset-0 grid grid-cols-2 md:grid-cols-4 opacity-[0.03] pointer-events-none border-l border-zuv-dark/10">
+                <div class="border-r border-zuv-dark/10 h-full"></div>
+                <div class="border-r border-zuv-dark/10 h-full"></div>
+                <div class="border-r border-zuv-dark/10 h-full"></div>
+                <div class="border-r border-zuv-dark/10 h-full"></div>
+            </div>
+
+            <div class="text-center z-10 max-w-4xl">
+                <span class="block text-zuv-gold text-xs font-bold tracking-[0.4em] uppercase mb-6 reveal-text" style="animation-delay: 0.1s;">Rooted in Kashmir</span>
+                <h1 class="text-6xl md:text-8xl lg:text-[7rem] leading-[0.9] display-font mb-10 reveal-text" style="animation-delay: 0.2s;">
+                    Recut for <br/> <span class="italic text-zuv-gold">The Present</span>
+                </h1>
+                <p class="text-lg font-light text-zuv-dark/70 max-w-xl mx-auto leading-relaxed reveal-text" style="animation-delay: 0.3s;">
+                    Zuvkaar reinterprets traditional Kashmiri forms for modern life. Not preservation. Progress.
+                </p>
+            </div>
+        </section>
+
+        <section class="p-6 md:p-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-start">
+                
+                <div class="flex flex-col space-y-4 pt-12">
+                    <div class="image-hover-zoom aspect-[3/4] w-full bg-zuv-sand relative group">
+                        <img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?q=80&w=2000&auto=format&fit=crop" alt="Gold Fabric" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                        <div class="absolute bottom-6 left-6 text-white mix-blend-difference opacity-0 group-hover:opacity-100 transition duration-500">
+                            <span class="text-xs uppercase tracking-widest">The Gold Series</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="display-font text-3xl">Lounge in Style</h2>
+                        <p class="text-sm text-zuv-dark/60 mt-2 font-light">Soft structures for the modern home.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-12">
+                    <div class="bg-zuv-gold/10 p-12 md:p-16 text-center">
+                        <h3 class="display-font text-4xl mb-6 text-zuv-dark">The Manifesto</h3>
+                        <p class="text-sm leading-8 font-light text-zuv-dark/80">
+                            "Clothing has always been shaped by climate, movement, and restraint. We translate those principles into silhouettes designed to be worn, not archived."
+                        </p>
+                        <a href="#" class="inline-block mt-8 text-xs font-bold uppercase border-b border-zuv-dark pb-1 hover:text-zuv-gold hover:border-zuv-gold transition">Read Our Story</a>
+                    </div>
+                    
+                    <div class="image-hover-zoom aspect-square w-full bg-zuv-sand relative group">
+                        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?q=80&w=1974&auto=format&fit=crop" alt="Detail" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-zuv-gold/20 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 py-12 md:py-20">
+                    <div class="relative w-full h-96 md:h-[30rem] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1549429737-c75249f3900d?q=80&w=2070&auto=format&fit=crop" alt="Landscape" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                            <h2 class="display-font text-5xl md:text-7xl text-white drop-shadow-lg text-center">
+                                Worn with <span class="italic text-zuv-gold">Grace</span>
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-4">
+                    <div class="image-hover-zoom aspect-[4/5] w-full bg-zuv-sand">
+                        <img src="https://images.unsplash.com/photo-1620799140408-ed5341cd2431?q=80&w=2072&auto=format&fit=crop" alt="Tunic" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-baseline border-t border-zuv-dark/10 pt-4">
+                        <h3 class="display-font text-2xl">The Pheran Tunic</h3>
+                        <span class="font-mono text-xs opacity-60">₹8,500</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-4 pt-0 md:pt-24">
+                    <div class="image-hover-zoom aspect-[4/5] w-full bg-zuv-sand">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=1964&auto=format&fit=crop" alt="Shawl" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-baseline border-t border-zuv-dark/10 pt-4">
+                        <h3 class="display-font text-2xl">Cashmere Wrap</h3>
+                        <span class="font-mono text-xs opacity-60">₹14,200</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="py-24 px-6 md:px-12 bg-zuv-dark text-zuv-cream text-center mt-12">
+            <h2 class="display-font text-4xl mb-4">The Zuvkaar List</h2>
+            <p class="text-sm opacity-60 mb-8 max-w-md mx-auto">Join for early access to small-batch releases and stories from the valley.</p>
+            <div class="flex max-w-sm mx-auto border-b border-zuv-cream/30 pb-2">
+                <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none text-sm placeholder-zuv-cream/30 text-white">
+                <button class="text-xs uppercase tracking-widest hover:text-zuv-gold transition">Join</button>
+            </div>
+        </section>
+
+        <footer class="py-12 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest opacity-40 border-t border-zuv-dark/10">
+            <div class="space-x-4 mb-4 md:mb-0">
+                <a href="#" class="hover:text-zuv-dark transition">Instagram</a>
+                <a href="#" class="hover:text-zuv-dark transition">Facebook</a>
+            </div>
+            <p>&copy; 2025 Zuvkaar.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
